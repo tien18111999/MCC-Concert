@@ -7,6 +7,11 @@ const maps = [
     caption: "Emergency exits, first aid, security, assembly points, and the emergency lane.",
   },
   {
+    src: "/extra/image.png",
+    title: "Festival accessibility map",
+    caption: "Step-free entrance, accessible routes, restrooms, drop-off, and viewing access. North is up.",
+  },
+  {
     src: "/extra/2.jpg",
     title: "Parking, drop-off, and getting there",
     caption: "Attendee parking, the S3 shuttle stop, load-in, and CTA stops around Columbus Park.",
