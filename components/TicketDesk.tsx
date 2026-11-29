@@ -369,7 +369,6 @@ export function TicketDesk() {
           >
             {order.lines.length && order.total === 0 ? "Get free tickets" : `Pay ${order.total ? money(order.total) : ""}`.trim()}
           </button>
-          <p className="mt-2 text-center text-[11px] text-white/40">Demo checkout. No real charge is made.</p>
         </aside>
       </section>
 
