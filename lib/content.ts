@@ -50,12 +50,66 @@ export const stats = [
   { value: "500", label: "Neighbors, and room for more" },
 ];
 
+export type AgeLabel = "suitable" | "guidance";
+
+export const lineup = [
+  {
+    id: "rachel",
+    name: "Rachel Bachman",
+    genre: "Children's music",
+    label: "suitable" as const,
+    blurb: "Kid-friendly songs to open the stage while families settle in.",
+    time: "12:15 – 1:15 PM",
+  },
+  {
+    id: "jim",
+    name: "Jim Snyder",
+    genre: "Pop solo artist",
+    label: "guidance" as const,
+    blurb: "A solo Pop, Americana, and crowd favorites from a singer based in Chicago.",
+    time: "1:45 – 2:45 PM",
+  },
+  {
+    id: "grady",
+    name: "The Grady Experience",
+    genre: "Live cover band",
+    label: "guidance" as const,
+    blurb: "A 7-piece cover band playing pop, rock, R&B and modern hits.",
+    time: "3:15 – 4:15 PM",
+  },
+  {
+    id: "buford",
+    name: "Buford T. Judd and the Dumptrucks",
+    genre: "Live rock band",
+    label: "guidance" as const,
+    blurb: "Chicago's rock band with a diverse music influence.",
+    time: "4:45 – 5:45 PM",
+  },
+  {
+    id: "derrick",
+    name: "Derrick Carter",
+    genre: "Proposed local house DJ",
+    label: "guidance" as const,
+    blurb:
+      "Chicago DJ and record producer, known for his dynamic underground house sound. He closes the stage with a 90-minute set, bringing the city's iconic sound to life through soulful grooves, funky rhythms, and infectious dance-floor energy.",
+    time: "6:15 – 7:45 PM",
+  },
+];
+
 export const schedule = [
-  { time: "12:15 PM – 1:15 PM", title: "Leonardo Music" },
-  { time: "1:45 PM – 2:45 PM", title: "Michael Joseph" },
-  { time: "3:15 PM – 4:15 PM", title: "The Grady Experience" },
-  { time: "4:45 PM – 5:45 PM", title: "Zørila" },
-  { time: "6:15 PM – 7:45 PM", title: "Derrick Carter" },
+  { time: "12:00 – 12:15 PM", title: "Welcome and opening announcements", detail: "Festival host" },
+  { time: "12:15 – 1:15 PM", title: "Rachel Bachman", detail: "Children's music", label: "suitable" as const },
+  { time: "1:45 – 2:45 PM", title: "Jim Snyder", detail: "Pop solo artist", label: "guidance" as const },
+  { time: "3:15 – 4:15 PM", title: "The Grady Experience", detail: "Live cover band", label: "guidance" as const },
+  { time: "4:45 – 5:45 PM", title: "Buford T. Judd and the Dumptrucks", detail: "Live rock band", label: "guidance" as const },
+  { time: "6:15 – 7:45 PM", title: "Derrick Carter", detail: "Proposed local house DJ", label: "guidance" as const },
+  { time: "7:45 – 8:00 PM", title: "Closing announcements and thank-yous", detail: "Festival host" },
+];
+
+export const kidsZone = [
+  { name: "Red, Yellow and Blue Modular", detail: "Inflatable bouncer" },
+  { name: "Corners Ring Toss", detail: "Ring toss game" },
+  { name: "Giant Connect Four", detail: "Oversized Connect Four game" },
 ];
 
 export const mapZones = [

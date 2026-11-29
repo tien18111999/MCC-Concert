@@ -25,3 +25,24 @@ body {
   outline: 2px solid #ff2d95;
   outline-offset: 3px;
 }
+
+@keyframes lineup-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.lineup-rise {
+  animation: lineup-rise 0.7s ease both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lineup-rise {
+    animation: none;
+  }
+}
