@@ -133,7 +133,7 @@ export function ReportsDashboard() {
     : [];
 
   return (
-    <main className="mx-auto min-h-screen max-w-7xl px-5 py-16 sm:px-8">
+    <main className="motion-page mx-auto min-h-screen max-w-7xl px-5 py-16 sm:px-8">
       <a href="/" className="text-sm text-white/50 hover:text-white">
         ← Back to the site
       </a>

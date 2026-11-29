@@ -73,7 +73,7 @@ export function WaitlistDialog() {
       <button
         type="button"
         aria-label="Close waitlist"
-        className="absolute inset-0 bg-black/70"
+        className="motion-fade absolute inset-0 bg-black/70"
         onClick={() => {
           reset();
           closeWaitlist();
@@ -83,7 +83,7 @@ export function WaitlistDialog() {
         role="dialog"
         aria-modal="true"
         aria-labelledby={titleId}
-        className="relative max-h-[90svh] w-full max-w-md overflow-y-auto rounded-3xl border border-white/10 bg-[#140a22] p-6 shadow-2xl sm:p-8"
+        className="motion-pop relative max-h-[90svh] w-full max-w-md overflow-y-auto rounded-3xl border border-white/10 bg-[#140a22] p-6 shadow-2xl sm:p-8"
       >
         <button
           type="button"

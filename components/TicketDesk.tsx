@@ -229,7 +229,7 @@ export function TicketDesk() {
 
   return (
     <>
-      <section className="border-b border-white/10 bg-black px-5 pb-16 pt-28 text-center sm:px-8">
+      <section className="motion-rise border-b border-white/10 bg-black px-5 pb-16 pt-28 text-center sm:px-8">
         <p className="text-balance text-xs font-bold uppercase tracking-[0.14em] text-[#ff7ac6] sm:tracking-[0.28em]">Tickets from $8 · Kids under 12 free</p>
         <h1 className="mt-4 font-display text-5xl sm:text-7xl">Get your festival tickets</h1>
         <p className="mx-auto mt-4 max-w-xl text-lg text-white/70">
@@ -246,7 +246,7 @@ export function TicketDesk() {
         </p>
       </section>
 
-      <section id="buy" className="mx-auto grid max-w-6xl gap-6 px-5 py-12 sm:px-8 lg:grid-cols-[1.4fr_0.8fr]">
+      <section id="buy" className="motion-rise mx-auto grid max-w-6xl gap-6 px-5 py-12 sm:px-8 lg:grid-cols-[1.4fr_0.8fr]">
         <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-5 sm:p-7">
           <h2 className="font-display text-4xl">Choose your tickets</h2>
           <p className="mt-1 text-sm text-white/50">Select how many of each ticket you need.</p>
@@ -373,7 +373,7 @@ export function TicketDesk() {
         </aside>
       </section>
 
-      <section className="mx-auto max-w-3xl px-5 pb-20 sm:px-8">
+      <section className="motion-rise mx-auto max-w-3xl px-5 pb-20 sm:px-8">
         <h2 className="text-center font-display text-5xl">Good to know</h2>
         <div className="mt-6 space-y-3">
           <Faq q="When can I buy Early Bird or General tickets?">
@@ -404,7 +404,7 @@ export function TicketDesk() {
             role="dialog"
             aria-modal="true"
             aria-labelledby="pay-title"
-            className="max-h-[92svh] w-full max-w-md overflow-y-auto rounded-2xl border border-white/10 bg-[#120818] p-5 sm:p-6"
+            className="motion-pop max-h-[92svh] w-full max-w-md overflow-y-auto rounded-2xl border border-white/10 bg-[#120818] p-5 sm:p-6"
             onClick={(click) => click.stopPropagation()}
           >
             {step === "form" ? (

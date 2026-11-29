@@ -4,7 +4,7 @@ export function Vendors() {
   return (
     <section id="vendors" className="scroll-mt-24 border-t border-white/10 bg-black px-5 py-20 sm:px-8 sm:py-28">
       <div className="mx-auto max-w-6xl">
-        <div className="mx-auto max-w-2xl text-center">
+        <div className="motion-rise mx-auto max-w-2xl text-center">
           <p className="text-xs font-semibold uppercase tracking-[0.35em] text-[#ff7ac6]">On site</p>
           <h1 className="mt-3 font-display text-5xl leading-none text-white sm:text-6xl">Vendors & partners</h1>
           <p className="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-white/65 sm:text-base">
@@ -13,7 +13,7 @@ export function Vendors() {
         </div>
         <ul className="mt-10 grid gap-4 md:grid-cols-2">
           {vendors.map((vendor) => (
-            <li key={vendor.number} className="flex gap-4 rounded-2xl border border-white/10 bg-white/[0.03] p-4 sm:p-5">
+            <li key={vendor.number} className="motion-card motion-rise flex gap-4 rounded-2xl border border-white/10 bg-white/[0.03] p-4 sm:p-5">
               <img
                 src={encodeURI(vendor.logo)}
                 alt=""

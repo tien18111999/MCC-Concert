@@ -73,14 +73,131 @@ body {
     lineup-float 5.5s ease-in-out 0.9s infinite;
 }
 
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    translate: 0 18px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    scale: 0.98;
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+  }
+}
+
+@keyframes hero-drift {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.045);
+  }
+}
+
+@keyframes hero-glow {
+  from {
+    opacity: 0.55;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html.js .motion-rise {
+    opacity: 0;
+    translate: 0 18px;
+    transition:
+      opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+      translate 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  html.js .motion-rise.played {
+    opacity: 1;
+    translate: 0 0;
+  }
+
+  html.js .motion-card.played:hover {
+    translate: 0 -5px;
+  }
+
+  .motion-page {
+    animation: rise-in 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .motion-fade {
+    animation: fade-in 0.45s ease both;
+  }
+
+  .motion-pop {
+    animation: pop-in 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .hero-photo {
+    animation: hero-drift 34s ease-in-out infinite alternate;
+  }
+
+  .hero-glow {
+    animation: hero-glow 6.5s ease-in-out infinite alternate;
+  }
+
+  .hero-copy > * {
+    animation: rise-in 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .hero-copy > *:nth-child(1) {
+    animation-delay: 0.05s;
+  }
+
+  .hero-copy > *:nth-child(2) {
+    animation-delay: 0.16s;
+  }
+
+  .hero-copy > *:nth-child(3) {
+    animation-delay: 0.28s;
+  }
+
+  .hero-copy > *:nth-child(4) {
+    animation-delay: 0.4s;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .lineup-rise,
-  .lineup-poster {
+  .lineup-poster,
+  .motion-page,
+  .motion-fade,
+  .motion-pop,
+  .hero-photo,
+  .hero-glow,
+  .hero-copy > * {
     animation: none;
   }
 
   .lineup-card,
-  .lineup-card:hover {
+  .lineup-card:hover,
+  .motion-rise,
+  .motion-card,
+  .motion-card:hover {
     transition: none;
     translate: none;
   }

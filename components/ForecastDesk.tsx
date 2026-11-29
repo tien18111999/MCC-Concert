@@ -114,7 +114,7 @@ export function ForecastDesk() {
   const totals = result?.totals;
 
   return (
-    <main className="mx-auto min-h-screen max-w-[88rem] px-4 py-12 sm:px-8">
+    <main className="motion-page mx-auto min-h-screen max-w-[88rem] px-4 py-12 sm:px-8">
       <a href="/" className="text-sm text-white/50 hover:text-white">
         ← Back to the site
       </a>

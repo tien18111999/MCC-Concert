@@ -36,7 +36,7 @@ export function Header({ solid = false }: { solid?: boolean }) {
   return (
     <>
       <header
-        className={`pointer-events-none fixed inset-x-0 top-0 z-40 ${solid ? "border-b border-white/10 bg-black/90 backdrop-blur" : ""}`}
+        className={`motion-fade pointer-events-none fixed inset-x-0 top-0 z-40 ${solid ? "border-b border-white/10 bg-black/90 backdrop-blur" : ""}`}
       >
         <div className="pointer-events-auto relative flex h-16 items-center justify-between px-2 sm:h-[4.5rem] sm:px-5">
           <button

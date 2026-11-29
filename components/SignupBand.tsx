@@ -6,7 +6,7 @@ import { solidButtonClass } from "@/lib/styles";
 export function SignupBand() {
   return (
     <section className="bg-black px-5 py-16 text-center sm:px-8">
-      <div className="mx-auto max-w-xl">
+      <div className="motion-rise mx-auto max-w-xl">
         <h2 className="font-display text-5xl leading-none text-white sm:text-6xl">
           Be the first to know
         </h2>

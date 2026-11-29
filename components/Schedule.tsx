@@ -20,7 +20,7 @@ export function Schedule() {
   return (
     <section id="lineup" className="scroll-mt-24 border-t border-white/10 bg-black px-5 py-20 sm:px-8 sm:py-28">
       <div className="mx-auto max-w-6xl">
-        <div className="text-center">
+        <div className="motion-rise text-center">
           <p className="text-xs font-semibold uppercase tracking-[0.35em] text-[#ff7ac6]">Saturday, June 12</p>
           <h1 className="mt-3 font-display text-5xl leading-none text-white sm:text-6xl">Lineup & Schedule</h1>
           <p className="mt-4 text-sm text-white/55">

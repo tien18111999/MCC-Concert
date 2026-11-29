@@ -75,7 +75,7 @@ export function Volunteer() {
 
   return (
     <section className="px-5 py-16 sm:px-8 sm:py-24">
-      <div className="mx-auto max-w-5xl overflow-hidden rounded-[2rem] border border-white/10 bg-gradient-to-br from-[#2a0a3e] via-[#14081f] to-[#3a0d32] p-8 sm:p-12">
+      <div className="motion-rise mx-auto max-w-5xl overflow-hidden rounded-[2rem] border border-white/10 bg-gradient-to-br from-[#2a0a3e] via-[#14081f] to-[#3a0d32] p-8 sm:p-12">
         <div className="flex flex-col items-start justify-between gap-8 md:flex-row md:items-center">
           <div className="max-w-xl">
             <p className="text-xs font-semibold uppercase tracking-[0.35em] text-amber-200">
@@ -117,7 +117,7 @@ export function Volunteer() {
             role="dialog"
             aria-modal="true"
             aria-labelledby={titleId}
-            className="max-h-[92svh] w-full max-w-lg overflow-y-auto rounded-3xl border border-white/10 bg-[#140a22] p-6 sm:p-8"
+            className="motion-pop max-h-[92svh] w-full max-w-lg overflow-y-auto rounded-3xl border border-white/10 bg-[#140a22] p-6 sm:p-8"
             onClick={(click) => click.stopPropagation()}
           >
             <div className="flex items-start justify-between gap-4">

@@ -4,14 +4,14 @@ export function Hero() {
   return (
     <section id="top" className="relative min-h-[100svh] overflow-hidden bg-black">
       <div
-        className="absolute inset-0 bg-cover bg-center grayscale contrast-125"
+        className="hero-photo absolute inset-0 bg-cover bg-center grayscale contrast-125"
         style={{ backgroundImage: "url(/skyline.jpg)" }}
         aria-hidden="true"
       />
       <div className="absolute inset-0 bg-gradient-to-b from-black/50 via-black/20 to-black" />
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(255,45,149,0.16),transparent_58%)]" />
+      <div className="hero-glow absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(255,45,149,0.16),transparent_58%)]" />
 
-      <div className="relative z-10 flex min-h-[100svh] flex-col items-center justify-center px-5 pb-16 pt-28 text-center">
+      <div className="hero-copy relative z-10 flex min-h-[100svh] flex-col items-center justify-center px-5 pb-16 pt-28 text-center">
         <p className="text-[11px] font-semibold uppercase leading-5 tracking-[0.16em] text-[#ff7ac6] sm:tracking-[0.22em] xl:hidden">
           <span className="block">
             {event.city} · {event.place}

@@ -6,7 +6,7 @@ import { solidButtonClass } from "@/lib/styles";
 export function Footer() {
   return (
     <footer className="border-t border-white/10 bg-[#05020c] px-5 py-14 text-sm text-white/65 sm:px-8">
-      <div className="mx-auto grid max-w-6xl gap-10 md:grid-cols-2 lg:grid-cols-4">
+      <div className="motion-rise mx-auto grid max-w-6xl gap-10 md:grid-cols-2 lg:grid-cols-4">
         <div>
           <p className="font-display text-3xl tracking-wide text-white">MCC Turn It Up</p>
           <p className="mt-3 max-w-xs leading-relaxed">

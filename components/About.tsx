@@ -3,7 +3,7 @@ import { about } from "@/lib/content";
 export function About() {
   return (
     <section id="about" className="scroll-mt-24 bg-black px-4 py-10 sm:px-8 sm:py-14">
-      <div className="mx-auto max-w-6xl border border-[#ff2d95]/40 px-6 py-14 text-center sm:px-12 sm:py-20">
+      <div className="motion-rise mx-auto max-w-6xl border border-[#ff2d95]/40 px-6 py-14 text-center sm:px-12 sm:py-20">
         <p className="text-sm font-semibold uppercase tracking-[0.35em] text-white/80">
           What is MCC Turn It Up?
         </p>

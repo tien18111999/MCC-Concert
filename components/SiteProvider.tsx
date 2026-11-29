@@ -7,6 +7,7 @@ import {
   useMemo,
   useState,
 } from "react";
+import { SiteMotion } from "@/components/SiteMotion";
 
 type SiteContextValue = {
   waitlistOpen: boolean;
@@ -45,11 +46,12 @@ export function SiteProvider({ children }: { children: React.ReactNode }) {
 
   return (
     <SiteContext.Provider value={value}>
+      <SiteMotion />
       {children}
       {message ? (
         <div
           role="status"
-          className="fixed bottom-5 left-1/2 z-[70] max-w-[90vw] -translate-x-1/2 rounded-full bg-white px-4 py-2.5 text-sm font-semibold text-zinc-900 shadow-2xl"
+          className="motion-fade fixed bottom-5 left-1/2 z-[70] max-w-[90vw] -translate-x-1/2 rounded-full bg-white px-4 py-2.5 text-sm font-semibold text-zinc-900 shadow-2xl"
         >
           {message}
         </div>

@@ -24,7 +24,7 @@ export function SiteMap() {
   return (
     <section id="map" className="scroll-mt-24 border-t border-white/10 bg-black px-5 py-20 sm:px-8 sm:py-28">
       <div className="mx-auto max-w-6xl">
-        <div className="mx-auto max-w-2xl text-center">
+        <div className="motion-rise mx-auto max-w-2xl text-center">
           <p className="text-xs font-semibold uppercase tracking-[0.35em] text-[#ff7ac6]">Event layout</p>
           <h1 className="mt-3 font-display text-5xl leading-none text-white sm:text-6xl">Festival site map</h1>
           <p className="mt-4 text-sm leading-relaxed text-white/60">
@@ -34,7 +34,7 @@ export function SiteMap() {
 
         <div className="mt-10 space-y-6">
           {maps.map((map) => (
-            <figure key={map.src} className="overflow-hidden rounded-[1.5rem] border border-white/10 bg-[#160a24]">
+            <figure key={map.src} className="motion-rise overflow-hidden rounded-[1.5rem] border border-white/10 bg-[#160a24]">
               <img src={encodeURI(map.src)} alt={map.title} className="h-auto w-full" />
               <figcaption className="px-4 py-4 sm:px-6">
                 <p className="font-semibold text-white">{map.title}</p>
@@ -44,7 +44,7 @@ export function SiteMap() {
           ))}
         </div>
 
-        <div className="mt-8 rounded-[1.5rem] border border-white/10 bg-white/[0.03] p-5 sm:p-8">
+        <div className="motion-rise mt-8 rounded-[1.5rem] border border-white/10 bg-white/[0.03] p-5 sm:p-8">
           <p className="text-xs font-semibold uppercase tracking-[0.28em] text-[#ff7ac6]">Plan your trip</p>
           <h2 className="mt-2 font-display text-4xl text-white">Free shuttle by Windy City Buses</h2>
           <p className="mt-3 max-w-2xl text-sm leading-relaxed text-white/65">

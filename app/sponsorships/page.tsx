@@ -33,7 +33,7 @@ export default function SponsorshipPage() {
     <>
       <Header solid />
       <main className="bg-black pt-24 text-white">
-        <section className="border-b border-white/10">
+        <section className="motion-rise border-b border-white/10">
           <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 py-14 sm:px-8 lg:grid-cols-[1.15fr_0.85fr]">
             <div>
               <div className="mb-6 flex items-center gap-3">
@@ -71,7 +71,7 @@ export default function SponsorshipPage() {
           </div>
         </section>
 
-        <section className="border-b border-white/10">
+        <section className="motion-rise border-b border-white/10">
           <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8">
             <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#c4b5fd]">Who will be there</p>
             <h2 className="mt-2 font-display text-5xl">Audience overview</h2>
@@ -87,7 +87,7 @@ export default function SponsorshipPage() {
           </div>
         </section>
 
-        <section className="border-b border-white/10">
+        <section className="motion-rise border-b border-white/10">
           <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8">
             <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#c4b5fd]">Sponsorship tiers</p>
             <h2 className="mt-2 font-display text-5xl">Three ways to sponsor</h2>
@@ -139,7 +139,7 @@ export default function SponsorshipPage() {
           </div>
         </section>
 
-        <section className="border-b border-white/10">
+        <section className="motion-rise border-b border-white/10">
           <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8">
             <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#c4b5fd]">Special package</p>
             <h2 className="mt-2 font-display text-5xl">Official Shuttle Partner</h2>
