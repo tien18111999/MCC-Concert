@@ -20,15 +20,12 @@ type Volunteer = {
   created_at: string;
 };
 
-const STORAGE_KEY = "mcc-staff-key";
-
 export function StaffConsole() {
   const [password, setPassword] = useState("");
   const [key, setKey] = useState("");
   const [entries, setEntries] = useState<Entry[]>([]);
   const [volunteers, setVolunteers] = useState<Volunteer[]>([]);
   const [error, setError] = useState("");
-  const [ready, setReady] = useState(false);
 
   async function load(staffKey: string) {
     const headers = { "x-staff-key": staffKey };
@@ -41,23 +38,16 @@ export function StaffConsole() {
     if (!waitlistResponse.ok || !volunteerResponse.ok) {
       setError(waitlist.error ?? volunteerData.error ?? "Could not open the staff lists.");
       setKey("");
-      sessionStorage.removeItem(STORAGE_KEY);
       return;
     }
     setEntries(waitlist.entries ?? []);
     setVolunteers(volunteerData.entries ?? []);
     setKey(staffKey);
     setError("");
-    sessionStorage.setItem(STORAGE_KEY, staffKey);
   }
 
   useEffect(() => {
-    const saved = sessionStorage.getItem(STORAGE_KEY);
-    if (!saved) {
-      setReady(true);
-      return;
-    }
-    void load(saved).finally(() => setReady(true));
+    sessionStorage.removeItem("mcc-staff-key");
   }, []);
 
   async function onSubmit(event: FormEvent<HTMLFormElement>) {
@@ -120,7 +110,7 @@ export function StaffConsole() {
         Waitlist signups and volunteer registrations are saved privately on this server. Download either list as a CSV. Password lives in STAFF_PASSWORD.
       </p>
 
-      {!ready ? null : !key ? (
+      {!key ? (
         <form onSubmit={onSubmit} className="mt-8 max-w-sm space-y-3">
           <label className="block text-sm">
             <span className="font-medium text-white">Staff password</span>
