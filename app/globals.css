@@ -29,7 +29,7 @@ body {
 @keyframes lineup-rise {
   from {
     opacity: 0;
-    transform: translateY(14px);
+    transform: translateY(22px);
   }
   to {
     opacity: 1;
@@ -37,12 +37,51 @@ body {
   }
 }
 
+@keyframes lineup-float {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -10px;
+  }
+}
+
 .lineup-rise {
-  animation: lineup-rise 0.7s ease both;
+  animation: lineup-rise 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.lineup-card {
+  border-radius: 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: #120818;
+  transition:
+    translate 0.35s ease,
+    box-shadow 0.35s ease,
+    border-color 0.35s ease;
+}
+
+.lineup-card:hover {
+  translate: 0 -6px;
+  border-color: rgba(255, 45, 149, 0.45);
+  box-shadow: 0 18px 40px -22px rgba(124, 58, 237, 0.85);
+}
+
+.lineup-poster {
+  animation:
+    lineup-rise 0.8s cubic-bezier(0.22, 1, 0.36, 1) both,
+    lineup-float 5.5s ease-in-out 0.9s infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .lineup-rise {
+  .lineup-rise,
+  .lineup-poster {
     animation: none;
+  }
+
+  .lineup-card,
+  .lineup-card:hover {
+    transition: none;
+    translate: none;
   }
 }

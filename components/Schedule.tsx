@@ -31,7 +31,7 @@ export function Schedule() {
         <img
           src="/sponsor/Schedule%20and%20Lineup.jpg"
           alt="MCC Turn It Up poster. Rachel Bachman, The Grady Experience, Jim Snyder, Buford T. Judd and the Dumptrucks, and Derrick Carter. Saturday, June 12, 2027, 12:00 PM to 8:00 PM, Columbus Park, Chicago."
-          className="lineup-rise mx-auto mt-10 w-full max-w-md rounded-2xl border border-white/10 shadow-[0_30px_80px_-24px_rgba(255,45,149,0.55)]"
+          className="lineup-poster mx-auto mt-10 w-full max-w-md rounded-2xl border border-white/10 shadow-[0_30px_80px_-24px_rgba(255,45,149,0.55)]"
         />
 
         <div className="mt-14">
@@ -43,7 +43,7 @@ export function Schedule() {
               return (
                 <li
                   key={act.id}
-                  className={`lineup-rise rounded-2xl border border-white/10 bg-[#0c1830] p-5 ${wide ? "sm:col-span-2 lg:col-span-2" : ""}`}
+                  className={`lineup-card lineup-rise p-5 ${wide ? "sm:col-span-2 lg:col-span-2" : ""}`}
                   style={{ animationDelay: `${index * 80}ms` }}
                 >
                   <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#ff7ac6]">{act.genre}</p>
@@ -67,7 +67,7 @@ export function Schedule() {
             {schedule.map((item, index) => (
               <li
                 key={item.time}
-                className="lineup-rise rounded-2xl border border-white/10 bg-white/[0.04] px-5 py-5 sm:flex sm:items-center sm:justify-between sm:gap-6"
+                className="lineup-card lineup-rise px-5 py-5 sm:flex sm:items-center sm:justify-between sm:gap-6"
                 style={{ animationDelay: `${index * 60}ms` }}
               >
                 <p className="font-display text-3xl tracking-wide text-[#ff7ac6]">{item.time}</p>
@@ -89,8 +89,8 @@ export function Schedule() {
           <h2 className="font-display text-4xl text-white">Kids' Zone</h2>
           <p className="mt-2 text-sm text-white/55">Kids' activities run separately from the stage, 12:00 PM to 6:00 PM.</p>
           <ul className="mt-6 grid gap-4 md:grid-cols-3">
-            {kidsZone.map((activity) => (
-              <li key={activity.name} className="lineup-rise border-l-4 border-sky-400 bg-[#0c1830] px-5 py-5">
+            {kidsZone.map((activity, index) => (
+              <li key={activity.name} className="lineup-card lineup-rise px-5 py-5" style={{ animationDelay: `${index * 80}ms` }}>
                 <p className="text-lg font-semibold text-white">{activity.name}</p>
                 <p className="mt-1 text-sm text-white/55">{activity.detail}</p>
               </li>
@@ -102,19 +102,19 @@ export function Schedule() {
           <h2 className="font-display text-4xl text-white">Family standards</h2>
           <p className="mt-2 max-w-2xl text-sm text-white/55">What parents can expect from performers, so you can judge what suits your child.</p>
           <ul className="mt-6 grid gap-4 lg:grid-cols-3">
-            <li className="lineup-rise rounded-2xl border border-white/10 bg-[#0c1830] p-5">
+            <li className="lineup-card lineup-rise p-5">
               <h3 className="font-display text-3xl text-white">Language</h3>
               <p className="mt-3 text-sm leading-6 text-white/70">
                 All performers use respectful speech, with no slurs or targeted insults. Children's performers use clean lyrics, with no profanity or sexually explicit language. Other performers may include mature language if it is clearly disclosed in the lineup and schedule.
               </p>
             </li>
-            <li className="lineup-rise rounded-2xl border border-white/10 bg-[#0c1830] p-5 [animation-delay:80ms]">
+            <li className="lineup-card lineup-rise p-5" style={{ animationDelay: "80ms" }}>
               <h3 className="font-display text-3xl text-white">Performance content</h3>
               <p className="mt-3 text-sm leading-6 text-white/70">
                 Children's performers use child-appropriate songs, jokes, visuals and activities. Other acts may address adult themes, with a note disclosed on the lineup and schedule. Audience participation is always voluntary.
               </p>
             </li>
-            <li className="lineup-rise rounded-2xl border border-white/10 bg-[#0c1830] p-5 [animation-delay:160ms]">
+            <li className="lineup-card lineup-rise p-5" style={{ animationDelay: "160ms" }}>
               <h3 className="font-display text-3xl text-white">Age suitability</h3>
               <p className="mt-3 text-sm leading-6 text-white/70">
                 Each proposed performer is reviewed and labeled Suitable for children or Parental guidance advised. The label is shown on the public lineup and schedule.
