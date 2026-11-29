@@ -10,6 +10,8 @@ import { solidButtonClass } from "@/lib/styles";
 export function Header({ solid = false }: { solid?: boolean }) {
   const router = useRouter();
   const [open, setOpen] = useState(false);
+  const [present, setPresent] = useState(false);
+  const [active, setActive] = useState(false);
 
   function follow(click: MouseEvent, href: string) {
     click.preventDefault();
@@ -18,7 +20,35 @@ export function Header({ solid = false }: { solid?: boolean }) {
   }
 
   useEffect(() => {
-    if (!open) return;
+    if (!open) {
+      setActive(false);
+      return;
+    }
+    setPresent(true);
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduce) {
+      setActive(true);
+      return;
+    }
+    const frame = requestAnimationFrame(() => {
+      requestAnimationFrame(() => setActive(true));
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [open]);
+
+  useEffect(() => {
+    if (open || !present) return;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduce) {
+      setPresent(false);
+      return;
+    }
+    const timer = window.setTimeout(() => setPresent(false), 380);
+    return () => window.clearTimeout(timer);
+  }, [open, present]);
+
+  useEffect(() => {
+    if (!present) return;
     const onKey = (event: KeyboardEvent) => {
       if (event.key === "Escape") setOpen(false);
     };
@@ -29,7 +59,7 @@ export function Header({ solid = false }: { solid?: boolean }) {
       document.body.style.overflow = previous;
       document.removeEventListener("keydown", onKey);
     };
-  }, [open]);
+  }, [present]);
 
   const close = () => setOpen(false);
 
@@ -85,19 +115,19 @@ export function Header({ solid = false }: { solid?: boolean }) {
         </div>
       </header>
 
-      {open ? (
+      {present ? (
         <div className="fixed inset-0 z-50">
           <button
             type="button"
             aria-label="Close menu"
-            className="absolute inset-0 bg-black/60"
+            className={`menu-shade absolute inset-0 bg-black/60 ${active ? "is-open" : ""}`}
             onClick={close}
           />
           <div
             role="dialog"
             aria-modal="true"
             aria-label="Menu"
-            className="absolute inset-y-0 left-0 flex w-[min(100%,24rem)] flex-col bg-black text-white shadow-2xl"
+            className={`menu-panel absolute inset-y-0 left-0 flex w-[min(100%,24rem)] flex-col bg-black text-white shadow-2xl ${active ? "is-open" : ""}`}
           >
             <div className="pointer-events-none absolute inset-y-0 left-0 w-3 bg-[repeating-linear-gradient(-28deg,#0a0a0a_0_7px,#f4f4f5_7px_12px)]" />
             <div className="pointer-events-none absolute inset-y-0 right-0 w-3 bg-[repeating-linear-gradient(-28deg,#0a0a0a_0_7px,#f4f4f5_7px_12px)]" />
@@ -115,8 +145,8 @@ export function Header({ solid = false }: { solid?: boolean }) {
             </div>
             <nav className="relative flex-1 overflow-y-auto px-7 pb-8 sm:px-8" aria-label="Primary">
               <ul className="space-y-4 pt-4">
-                {navItems.map((item) => (
-                  <li key={item.label}>
+                {navItems.map((item, index) => (
+                  <li key={item.label} className="menu-item" style={{ animationDelay: `${80 + index * 45}ms` }}>
                     {item.kind === "section" ? (
                       <a
                         href={item.href}

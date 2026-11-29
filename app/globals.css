@@ -160,6 +160,28 @@ body {
     animation: hero-glow 6.5s ease-in-out infinite alternate;
   }
 
+  .menu-shade {
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+
+  .menu-shade.is-open {
+    opacity: 1;
+  }
+
+  .menu-panel {
+    translate: -100% 0;
+    transition: translate 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .menu-panel.is-open {
+    translate: 0 0;
+  }
+
+  .menu-panel.is-open .menu-item {
+    animation: rise-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
   .hero-copy > * {
     animation: rise-in 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
   }
