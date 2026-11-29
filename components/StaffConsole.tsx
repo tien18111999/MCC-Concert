@@ -1,6 +1,8 @@
 "use client";
 
 import { FormEvent, useEffect, useState, type ReactNode } from "react";
+import { ForecastDesk } from "@/components/ForecastDesk";
+import { ReportsDashboard } from "@/components/ReportsDashboard";
 
 type Entry = {
   id: string;
@@ -26,6 +28,7 @@ export function StaffConsole() {
   const [entries, setEntries] = useState<Entry[]>([]);
   const [volunteers, setVolunteers] = useState<Volunteer[]>([]);
   const [error, setError] = useState("");
+  const [section, setSection] = useState<"lists" | "report" | "forecast">("lists");
 
   async function load(staffKey: string) {
     const headers = { "x-staff-key": staffKey };
@@ -101,13 +104,13 @@ export function StaffConsole() {
   }
 
   return (
-    <main className="motion-page mx-auto min-h-screen max-w-4xl px-5 py-16 sm:px-8">
+    <main className={`motion-page mx-auto min-h-screen px-5 py-16 sm:px-8 ${key && section !== "lists" ? "max-w-[88rem]" : "max-w-4xl"}`}>
       <a href="/" className="text-sm text-white/50 hover:text-white">
         ← Back to the site
       </a>
       <h1 className="mt-6 font-display text-6xl text-white">Staff</h1>
       <p className="mt-2 text-sm text-white/55">
-        Waitlist signups and volunteer registrations are saved privately on this server. Download either list as a CSV. Password lives in STAFF_PASSWORD.
+        Waitlist, volunteers, the sales report, and the forecast are in this portal. Download either list as a CSV. Password lives in STAFF_PASSWORD.
       </p>
 
       {!key ? (
@@ -127,10 +130,32 @@ export function StaffConsole() {
             type="submit"
             className="rounded-full bg-[#ff2d95] px-5 py-2.5 text-sm font-semibold text-white"
           >
-            Open list
+            Open portal
           </button>
         </form>
       ) : (
+        <>
+        <div className="mt-8 flex flex-wrap gap-2">
+          {(
+            [
+              ["lists", "Lists"],
+              ["report", "Sales report"],
+              ["forecast", "Forecast"],
+            ] as const
+          ).map(([id, label]) => (
+            <button
+              key={id}
+              type="button"
+              onClick={() => setSection(id)}
+              className={`rounded-full px-4 py-2 text-sm ${section === id ? "bg-[#ff2d95] text-white" : "border border-white/15 text-white/80"}`}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
+        {section === "report" ? <div className="mt-8"><ReportsDashboard staffKey={key} /></div> : null}
+        {section === "forecast" ? <div className="mt-8"><ForecastDesk staffKey={key} /></div> : null}
+        {section === "lists" ? (
         <section className="mt-8 space-y-10">
           <List
             title="Waitlist"
@@ -202,6 +227,8 @@ export function StaffConsole() {
             </table>
           </List>
         </section>
+        ) : null}
+        </>
       )}
     </main>
   );

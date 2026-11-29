@@ -1,11 +1,5 @@
-import type { Metadata } from "next";
-import { ForecastDesk } from "@/components/ForecastDesk";
-
-export const metadata: Metadata = {
-  title: "Festival forecast | MCC Turn It Up",
-  robots: { index: false, follow: false },
-};
+import { redirect } from "next/navigation";
 
 export default function ForecastPage() {
-  return <ForecastDesk />;
+  redirect("/staff");
 }

@@ -39,7 +39,7 @@ function NumberField({ id, value, max, onCommit, className }: { id: string; valu
   );
 }
 
-export function ForecastDesk() {
+export function ForecastDesk({ staffKey }: { staffKey: string }) {
   const [assumptions, setAssumptions] = useState<Assumptions | null>(null);
   const [input, setInput] = useState<ForecastInput>(startInput);
   const [result, setResult] = useState<ForecastResult | null>(null);
@@ -48,18 +48,26 @@ export function ForecastDesk() {
   const [replayKey, setReplayKey] = useState(0); // bumped by Random so the chart builds itself again
 
   useEffect(() => {
-    fetch("/api/forecast", { cache: "no-store" })
-      .then((response) => response.json() as Promise<Assumptions>)
+    fetch("/api/forecast", { cache: "no-store", headers: { "x-staff-key": staffKey } })
+      .then(async (response) => {
+        const data = (await response.json()) as Assumptions & { error?: string };
+        if (!response.ok) throw new Error(data.error ?? "Request failed");
+        return data;
+      })
       .then(setAssumptions)
       .catch(() => setError("Could not load the forecast settings. Please reload the page."));
-  }, []);
+  }, [staffKey]);
 
   // Recalculate (on the server, from the prices in the config) a moment after the numbers change.
   useEffect(() => {
     if (!assumptions) return;
     const id = ++requestId.current;
     const timer = window.setTimeout(() => {
-      fetch("/api/forecast", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(input) })
+      fetch("/api/forecast", {
+        method: "POST",
+        headers: { "content-type": "application/json", "x-staff-key": staffKey },
+        body: JSON.stringify(input),
+      })
         .then(async (response) => {
           const data = await response.json();
           if (!response.ok) throw new Error(data.error ?? "Request failed");
@@ -75,7 +83,7 @@ export function ForecastDesk() {
         });
     }, 120);
     return () => window.clearTimeout(timer);
-  }, [input, assumptions]);
+  }, [input, assumptions, staffKey]);
 
   const set = useCallback((key: keyof ForecastInput, value: number) => {
     setInput((current) => ({ ...current, [key]: Math.max(0, Math.floor(Number.isFinite(value) ? value : 0)) }));
@@ -83,7 +91,7 @@ export function ForecastDesk() {
 
   async function randomize() {
     try {
-      const response = await fetch("/api/forecast/random", { cache: "no-store" });
+      const response = await fetch("/api/forecast/random", { cache: "no-store", headers: { "x-staff-key": staffKey } });
       const data = (await response.json()) as ForecastResult;
       if (!response.ok) throw new Error("Request failed");
       requestId.current += 1; // drop any pending recalculation
@@ -114,11 +122,8 @@ export function ForecastDesk() {
   const totals = result?.totals;
 
   return (
-    <main className="motion-page mx-auto min-h-screen max-w-[88rem] px-4 py-12 sm:px-8">
-      <a href="/" className="text-sm text-white/50 hover:text-white">
-        ← Back to the site
-      </a>
-      <h1 className="mt-4 font-display text-5xl text-white sm:text-6xl">Festival forecast</h1>
+    <section>
+      <h2 className="font-display text-5xl text-white sm:text-6xl">Festival forecast</h2>
       <p className="mt-1 max-w-2xl text-sm text-white/55">
         Set how many tickets and vendors you expect and see what the festival could earn. This is a what-if tool: it does not change real sales.
       </p>
@@ -236,6 +241,6 @@ export function ForecastDesk() {
           {result ? <ForecastChart result={result} replayKey={replayKey} /> : <div className="grid h-full place-items-center text-sm text-white/55">Loading the forecast…</div>}
         </section>
       </div>
-    </main>
+    </section>
   );
 }

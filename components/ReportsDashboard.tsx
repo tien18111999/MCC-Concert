@@ -88,7 +88,7 @@ function Card({ title, children }: { title: string; children: React.ReactNode })
   );
 }
 
-export function ReportsDashboard() {
+export function ReportsDashboard({ staffKey }: { staffKey: string }) {
   const [filters, setFilters] = useState<Filters>(noFilters);
   const [report, setReport] = useState<Report | null>(null);
   const [options, setOptions] = useState<Report["options"] | null>(null);
@@ -97,7 +97,7 @@ export function ReportsDashboard() {
   useEffect(() => {
     const query = new URLSearchParams(Object.entries(filters).filter(([, value]) => value)).toString();
     let cancelled = false;
-    fetch(`/api/reports?${query}`, { cache: "no-store" })
+    fetch(`/api/reports?${query}`, { cache: "no-store", headers: { "x-staff-key": staffKey } })
       .then(async (response) => {
         const data = await response.json();
         if (!response.ok) throw new Error(data.error ?? "Request failed");
@@ -115,7 +115,7 @@ export function ReportsDashboard() {
     return () => {
       cancelled = true;
     };
-  }, [filters]);
+  }, [filters, staffKey]);
 
   const set = (key: keyof Filters) => (event: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) =>
     setFilters((current) => ({ ...current, [key]: event.target.value }));
@@ -133,11 +133,8 @@ export function ReportsDashboard() {
     : [];
 
   return (
-    <main className="motion-page mx-auto min-h-screen max-w-7xl px-5 py-16 sm:px-8">
-      <a href="/" className="text-sm text-white/50 hover:text-white">
-        ← Back to the site
-      </a>
-      <h1 className="mt-6 font-display text-6xl text-white">Online ticket sales</h1>
+    <section>
+      <h2 className="font-display text-5xl text-white sm:text-6xl">Online ticket sales</h2>
       <p className="mt-2 text-sm text-white/55">Revenue and ticket counts include approved payments only. Demo data from the checkout page.</p>
 
       <form className="mt-8 grid grid-cols-2 items-end gap-3 rounded-2xl border border-white/10 bg-white/[0.03] p-4 md:grid-cols-7" onSubmit={(event) => event.preventDefault()}>
@@ -290,6 +287,6 @@ export function ReportsDashboard() {
           </section>
         </>
       ) : null}
-    </main>
+    </section>
   );
 }
